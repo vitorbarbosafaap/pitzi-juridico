@@ -1,0 +1,258 @@
+/* ============================================================
+   PITZI · Design System — colors & typography
+   Source: Pitzi | Design System Figma file
+   Tagline: "Levando tranquilidade para uma vida cheia de incertezas"
+   ============================================================ */
+
+/* Lufga is used in marketing / brand surfaces. We don't own a license file,
+   so we fall back to a near-Lufga geometric sans. Closest free Google Font
+   match is "Plus Jakarta Sans" (similar humanist geometric character).
+   FLAG: replace with real Lufga when available. */
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap");
+
+/* ---------- Fonts ---------- */
+@font-face {
+  font-family: "Museo Sans Rounded";
+  src: url("fonts/MuseoSansRounded100.otf") format("opentype");
+  font-weight: 100;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Museo Sans Rounded";
+  src: url("fonts/MuseoSansRounded300.otf") format("opentype");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Museo Sans Rounded";
+  src: url("fonts/MuseoSansRounded500.otf") format("opentype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Museo Sans Rounded";
+  src: url("fonts/MuseoSansRounded700.otf") format("opentype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Museo Sans Rounded";
+  src: url("fonts/MuseoSansRounded900.otf") format("opentype");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Museo Sans Rounded";
+  src: url("fonts/MuseoSansRounded1000.otf") format("opentype");
+  font-weight: 1000;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* ============================================================
+     COLOR — Brand
+     "tailwind-ish" scale; the Pitzi figma uses tailwind class names
+     (blue-500, lime-600, slate-800…) but with custom hex values.
+     ============================================================ */
+
+  /* Brand Primary — Pitzi Blue */
+  --pitzi-blue-50:  #F2F2FF;  /* pale wash, used on dark CTA labels */
+  --pitzi-blue-100: #E0E7FF;  /* secondary button fill */
+  --pitzi-blue-200: #B7CFFF;  /* eyebrow / supporting text on dark */
+  --pitzi-blue-500: #CCDDFF;  /* "Brand Primary Light" (figma label) */
+  --pitzi-blue-600: #0055FF;  /* "Brand Primary Medium" — primary CTA */
+  --pitzi-blue-700: #0B16C7;  /* logo blue / pressed state */
+  --pitzi-blue-800: #2F43B3;  /* alt button */
+  --pitzi-blue-900: #002266;  /* dark text on light */
+  --pitzi-blue-950: #001133;  /* "Brand Primary Dark" — bg of cover/hero */
+
+  /* Brand Secondary — Pitzi Lime (energy / "Ship It" accent) */
+  --pitzi-lime-500: #9FF9BD;
+  --pitzi-lime-600: #0FE656;
+  --pitzi-lime-950: #033012;
+
+  /* Accent — Yellow */
+  --pitzi-yellow-500: #F9F39F;
+  --pitzi-yellow-600: #E6D80F;
+  --pitzi-yellow-950: #302D03;
+
+  /* Accent — Scarlet (rose) */
+  --pitzi-scarlet-500: #FF99C2;
+  --pitzi-scarlet-600: #F50062;
+  --pitzi-scarlet-950: #330014;
+
+  /* Neutral — Slate (low/dark) */
+  --slate-400: #A3ADC2;  /* Low Light */
+  --slate-500: #667799;  /* Low Medium */
+  --slate-800: #3E485C;  /* Low Dark */
+
+  /* Neutral — Slate (high/light) */
+  --slate-100: #F7F9FC;  /* High Light — page background */
+  --slate-200: #E0E4EB;  /* High Medium — borders */
+  --slate-300: #C2C8D6;  /* High Dark — dividers */
+
+  /* Feedback */
+  --success-light:  #A7F3D0;
+  --success:        #34D399;
+  --success-medium: #059669;
+  --success-dark:   #065F46;
+
+  --attention-light:  #FDE68A;
+  --attention:        #FBBF24;
+  --attention-medium: #D97706;
+  --attention-dark:   #92400E;
+
+  --error-light:  #FECACA;
+  --error:        #F87171;
+  --error-medium: #DC2626;
+  --error-dark:   #B1B991;
+
+  /* Pure */
+  --white: #FFFFFF;
+  --black: #000000;
+  --ink:   #202020;
+
+  /* ============================================================
+     SEMANTIC COLOR TOKENS
+     ============================================================ */
+  --bg-page:        var(--slate-100);     /* #F7F9FC */
+  --bg-surface:     var(--white);
+  --bg-inverse:     var(--pitzi-blue-950);
+  --bg-subtle:      #F9FAFB;
+  --bg-tint:        var(--pitzi-blue-50);
+
+  --fg-default:     var(--pitzi-blue-950); /* primary copy */
+  --fg-muted:       var(--slate-500);
+  --fg-subtle:      #6B7280;
+  --fg-inverse:     var(--white);
+  --fg-brand:       var(--pitzi-blue-600);
+  --fg-link:        var(--pitzi-blue-600);
+
+  --border-default: var(--slate-200);
+  --border-strong:  var(--slate-300);
+  --border-input:   #D1D5DB;
+  --border-focus:   var(--pitzi-blue-600);
+
+  --accent:         var(--pitzi-lime-600);
+  --accent-soft:    var(--pitzi-lime-500);
+
+  /* ============================================================
+     TYPE
+     Museo Sans Rounded — product UI surfaces
+     Plus Jakarta Sans (Lufga sub) — marketing/brand surfaces
+     Tailwind type scale, per figma.
+     ============================================================ */
+  --font-product:   "Museo Sans Rounded", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-brand:     "Plus Jakarta Sans", "Museo Sans Rounded", system-ui, sans-serif; /* sub for Lufga */
+  --font-mono:      ui-monospace, "SF Mono", Menlo, monospace;
+
+  --fw-light:     300;
+  --fw-regular:   500;  /* Museo "regular" = 500 weight */
+  --fw-medium:    700;
+  --fw-bold:      900;
+
+  /* Tailwind-aligned scale */
+  --text-xs:    12px;
+  --text-sm:    14px;
+  --text-base:  16px;
+  --text-lg:    18px;
+  --text-xl:    20px;
+  --text-2xl:   24px;
+  --text-3xl:   30px;
+  --text-4xl:   36px;
+  --text-5xl:   48px;
+  --text-6xl:   60px;
+  --text-7xl:   72px;
+
+  --lh-tight:   1.15;
+  --lh-snug:    1.25;
+  --lh-normal:  1.5;
+  --lh-loose:   1.65;
+
+  /* ============================================================
+     SPACING — Tailwind spacing scale (4px base)
+     mt-4 = 16px, per figma docs.
+     ============================================================ */
+  --space-0:  0;
+  --space-1:  4px;
+  --space-2:  8px;
+  --space-3:  12px;
+  --space-4:  16px;
+  --space-5:  20px;
+  --space-6:  24px;
+  --space-8:  32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+
+  /* ============================================================
+     RADIUS — Pitzi uses 4px as the canonical radius (per brief).
+     Buttons + inputs land at 6px in figma; we follow figma there.
+     ============================================================ */
+  --radius-xs:   2px;
+  --radius-sm:   4px;   /* CANONICAL */
+  --radius-md:   6px;   /* buttons / inputs in figma */
+  --radius-lg:   8px;
+  --radius-xl:  12px;
+  --radius-2xl: 16px;
+  --radius-pill: 9999px;
+
+  /* ============================================================
+     SHADOW — Tailwind shadow scale.
+     ============================================================ */
+  --shadow-sm:    0 1px 2px 0 rgba(0,0,0,0.05);
+  --shadow:       0 1px 3px 0 rgba(0,0,0,0.10), 0 1px 2px 0 rgba(0,0,0,0.06);
+  --shadow-md:    0 4px 6px -1px rgba(0,0,0,0.10), 0 2px 4px -1px rgba(0,0,0,0.06);
+  --shadow-lg:    0 10px 15px -3px rgba(0,0,0,0.10), 0 4px 6px -2px rgba(0,0,0,0.05);
+  --shadow-xl:    0 20px 25px -5px rgba(0,0,0,0.10), 0 10px 10px -5px rgba(0,0,0,0.04);
+  --shadow-2xl:   0 25px 50px -12px rgba(0,0,0,0.25);
+  --shadow-inner: inset 0 2px 4px 0 rgba(0,0,0,0.06);
+
+  /* Pitzi product cards use a subtle slate-tinted shadow */
+  --shadow-card:  0 1px 2px 0 rgba(0,17,51,0.04), 0 1px 3px 0 rgba(0,17,51,0.06);
+}
+
+/* ============================================================
+   SEMANTIC TYPE — element defaults
+   ============================================================ */
+html { font-family: var(--font-product); color: var(--fg-default); }
+body { margin: 0; background: var(--bg-page); color: var(--fg-default); font-family: var(--font-product); font-weight: var(--fw-regular); font-size: var(--text-base); line-height: var(--lh-normal); -webkit-font-smoothing: antialiased; }
+
+h1, h2, h3, h4, h5, h6 { font-family: var(--font-brand); font-weight: var(--fw-bold); color: var(--fg-default); margin: 0; letter-spacing: -0.01em; }
+h1 { font-size: var(--text-6xl); line-height: var(--lh-tight); font-weight: 900; }
+h2 { font-size: var(--text-4xl); line-height: var(--lh-tight); font-weight: 700; }
+h3 { font-size: var(--text-2xl); line-height: var(--lh-snug); font-weight: 700; }
+h4 { font-size: var(--text-xl); line-height: var(--lh-snug); font-weight: 700; }
+h5 { font-size: var(--text-lg); line-height: var(--lh-snug); font-weight: 700; }
+h6 { font-size: var(--text-base); line-height: var(--lh-snug); font-weight: 700; }
+
+p { margin: 0 0 var(--space-4); }
+small { font-size: var(--text-sm); color: var(--fg-muted); }
+a { color: var(--fg-link); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+code, pre { font-family: var(--font-mono); font-size: 0.92em; }
+
+/* utility */
+.pitzi-eyebrow {
+  font-family: var(--font-product);
+  font-weight: var(--fw-regular);
+  font-size: var(--text-2xl);
+  color: var(--pitzi-blue-200);
+  line-height: 1.25;
+}
+.pitzi-display {
+  font-family: var(--font-brand);
+  font-weight: 900;
+  font-size: 156px;
+  line-height: 0.97;
+  letter-spacing: -0.02em;
+}
